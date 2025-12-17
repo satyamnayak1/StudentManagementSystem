@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <style>
+        * {
+              box-sizing: border-box;
+              font-family: Arial, sans-serif;
+          }
+
+          body {
+              background: #f2f4f7;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              height: 100vh;
+              margin: 0;
+          }
+
+          .container {
+              background: #ffffff;
+              padding: 30px;
+              width: 350px;
+              border-radius: 8px;
+              box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+          }
+
+          .container h2 {
+              text-align: center;
+              margin-bottom: 20px;
+              color: #333;
+          }
+
+          .form-group {
+              margin-bottom: 15px;
+          }
+
+          .form-group label {
+              display: block;
+              margin-bottom: 5px;
+              font-weight: bold;
+              color: #555;
+          }
+
+          .form-group input {
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 5px;
+              outline: none;
+          }
+
+          .form-group input:focus {
+              border-color: #007bff;
+          }
+
+          button {
+              width: 100%;
+              padding: 10px;
+              background: #007bff;
+              color: white;
+              border: none;
+              border-radius: 5px;
+              font-size: 16px;
+              cursor: pointer;
+          }
+
+          button:hover {
+              background: #0056b3;
+          }
+
+          .login-text {
+              text-align: center;
+              margin-top: 15px;
+              font-size: 14px;
+          }
+
+          .login-text a {
+              color: #007bff;
+              text-decoration: none;
+          }
+
+          .login-text a:hover {
+              text-decoration: underline;
+          }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>User Registration</h2>
+
+    <form id="registerForm">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter full name">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter email">
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age</label>
+            <input type="text" id="age" placeholder="Enter age">
+        </div>
+
+        <div class="form-group">
+            <label for="course">Course</label>
+            <input type="text" id="course" placeholder="Enter course">
+        </div>
+
+        <button type="submit" id="btn">Register</button>
+
+        <p class="login-text">
+            Already have an account? <a href="#">Login</a>
+        </p>
+    </form>
+</div>
+
+
+<script>
+    const name=document.querySelector("#name");
+    const email=document.querySelector("#email");
+    const age=document.querySelector("#age");
+    const course=document.querySelector("#course");
+    const form=document.querySelector("form");
+    form.addEventListener("submit",function(dets){
+      dets.preventDefault();
+
+      async function registerForm() {
+        const student={
+          name:name.value,
+          email:email.value,
+          age:age.value,
+          course:course.value
+        }
+        try{
+          const response=await fetch("http://localhost:8082/register",{
+            method:"POST",
+            headers: {
+                       "Content-Type": "application/json"
+                     },
+            body: JSON.stringify(student)
+        });
+
+        if(response.ok){
+          const ans= await response.json();
+          console.log(ans);
+          const p=document.createElement("p");
+          p.textContent="Register Sucessfully"
+          form.appendChild(p)
+        }
+
+        }
+        catch(error){
+
+        }
+
+      }
+      registerForm();
+    })
+</script>
+
+</body>
+</html>

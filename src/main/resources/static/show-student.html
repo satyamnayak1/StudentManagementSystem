@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Student Cards</title>
+
+    <style>
+        body {
+          font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+          background: linear-gradient(135deg, #eef2ff, #f8fafc);
+          margin: 0;
+          padding: 40px;
+        }
+
+        /* ⬆ Wider container */
+        .container {
+          max-width: 1100px;
+          margin: auto;
+        }
+
+        h2 {
+          text-align: center;
+          color: #1e3a8a;
+          margin-bottom: 26px;
+          letter-spacing: 1px;
+        }
+
+        .student-card {
+          background: linear-gradient(135deg, #ffffff, #f1f5ff);
+          border-radius: 12px;
+          padding: 14px 18px;          /* ⬇ reduced height */
+          margin-bottom: 14px;
+          box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15);
+          border-left: 6px solid #2563eb;
+
+          display: grid;
+          grid-template-columns: repeat(5, 1fr); /* ⬅ wider layout */
+          gap: 12px;
+          align-items: center;
+        }
+
+        .field {
+          background: #ffffff;
+          border-radius: 8px;
+          padding: 8px 10px;           /* ⬇ compact */
+          box-shadow: inset 0 0 0 1px #e5e7eb;
+        }
+
+        .label {
+          font-size: 10px;
+          color: #64748b;
+          text-transform: uppercase;
+          letter-spacing: 0.7px;
+          margin-bottom: 2px;
+        }
+
+        .value {
+          font-size: 14px;
+          font-weight: 600;
+          color: #0f172a;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .highlight {
+          color: #2563eb;
+        }
+
+        @media (max-width: 900px) {
+          .student-card {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (max-width: 600px) {
+          .student-card {
+            grid-template-columns: 1fr;
+          }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Information</h2>
+
+<!--    <div class="student-card">-->
+<!--        <div class="field">-->
+<!--            <div class="label">ID</div>-->
+<!--            <div class="value highlight">STU101</div>-->
+<!--        </div>-->
+
+<!--        <div class="field">-->
+<!--            <div class="label">Name</div>-->
+<!--            <div class="value">Amit Kumar</div>-->
+<!--        </div>-->
+
+<!--        <div class="field">-->
+<!--            <div class="label">Age</div>-->
+<!--            <div class="value">20</div>-->
+<!--        </div>-->
+
+<!--        <div class="field">-->
+<!--            <div class="label">Course</div>-->
+<!--            <div class="value">Computer Science</div>-->
+<!--        </div>-->
+
+<!--        <div class="field">-->
+<!--            <div class="label">Email</div>-->
+<!--            <div class="value highlight">amit.kumar@example.com</div>-->
+<!--        </div>-->
+<!--    </div>-->
+
+</div>
+
+<script>
+
+    const cardDiv=document.querySelector(".container");
+    async function renderAllStudent() {
+      try{
+        const response=await fetch("http://localhost:8082/all")
+        console.log(response);
+        const ans=await response.json();
+        console.log(ans);
+
+        let temp="";
+        ans.forEach(element => {
+          temp+=`<div class="student-card">
+                    <div class="field">
+                      <div class="label">ID</div>
+                      <div class="value highlight">${element.sid}</div>
+                    </div>
+
+                    <div class="field">
+                      <div class="label">Name</div>
+                      <div class="value">${element.name}</div>
+                    </div>
+
+                    <div class="field">
+                      <div class="label">Age</div>
+                      <div class="value">${element.age}</div>
+                    </div>
+
+                    <div class="field">
+                      <div class="label">Course</div>
+                      <div class="value">${element.course}</div>
+                    </div>
+
+                    <div class="field">
+                      <div class="label">Email</div>
+                      <div class="value highlight">${element.email}</div>
+                    </div>
+                  </div>`
+        });
+        console.log(temp);
+        cardDiv.innerHTML=temp;
+      }
+      catch(error){
+
+      }
+
+    }
+    renderAllStudent();
+</script>
+
+</body>
+</html>
