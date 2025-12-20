@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* TOP NAVBAR */
+        .navbar {
+            background: #1e40af;
+            color: white;
+            padding: 15px 30px;
+            font-size: 22px;
+        }
+
+        /* ACTION MENU (TOP) */
+        .menu {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 30px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .menu a {
+            text-decoration: none;
+            padding: 10px 18px;
+            background: #e0e7ff;
+            color: #1e40af;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .menu a:hover {
+            background: #1e40af;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            margin-bottom: 20px;
+        }
+        /* CARD CONTAINER */
+.section.card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 500px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* TITLE */
+.section.card h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #1e40af;
+    font-size: 22px;
+}
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* LABEL */
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* INPUT FIELDS */
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+}
+
+/* INPUT FOCUS */
+.form-group input:focus {
+    border-color: #1e40af;
+    box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.15);
+}
+
+/* SAVE BUTTON */
+.section.card button {
+    margin-top: 10px;
+    padding: 10px 18px;
+    border: none;
+    background: #1e40af;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BUTTON HOVER */
+.section.card button:hover {
+    background: #16308f;
+}
+.student-card {
+      background: linear-gradient(135deg, #ffffff, #f1f5ff);
+      border-radius: 12px;
+      padding: 14px 18px;          /* ⬇ reduced height */
+      margin-bottom: 14px;
+      box-shadow: 0 10px 20px rgba(30, 58, 138, 0.15);
+      border-left: 6px solid #2563eb;
+
+      display: grid;
+      grid-template-columns: repeat(5, 1fr); /* ⬅ wider layout */
+      gap: 12px;
+      align-items: center;
+    }
+    .highlight {
+      color: #2563eb;
+    }
+    .value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+@media (max-width: 900px) {
+      .student-card {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .student-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    </style>
+
+</head>
+<body>
+
+<!-- NAVBAR AT TOP -->
+<div class="navbar">
+    Student Management
+</div>
+
+<!-- TOP MENU -->
+<div class="menu js-div" >
+    <button data-click="add">Add Student</button>
+    <button data-click="view">View Students</button>
+    <button data-click="update">Update Student</button>
+    <button data-click="delete">Delete Student</button>
+</div>
+
+<!-- MAIN SECTION -->
+<div class="main js-main">
+    <div class="card">
+        <h2>Welcome</h2>
+        <p>
+            Select an option from the menu above to manage students.
+            Forms, tables, and details will appear here.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Overview</h2>
+        <p>Total Students: 120</p>
+        <p>Departments: 6</p>
+    </div>
+</div>
+
+
+<script>
+    const div=document.querySelector(".js-div");
+    const mainsection=document.querySelector(".js-main")
+
+    div.addEventListener("click",function(dets){
+      if(dets.target.dataset.click==="add"){
+        addNewStudent();
+      }else if(dets.target.dataset.click==="view"){
+        renderAllStudent();
+      }else if(dets.target.dataset.click==="update"){
+
+      }
+    })
+    function addNewStudent(){
+      showStudentAddPage();
+      const saveBtn=document.querySelector(".savebtn");
+      saveBtn.addEventListener("click",function(dets){
+        dets.preventDefault();
+        const name=document.querySelector("#name").value;
+        const email=document.querySelector("#email").value;
+        const course=document.querySelector("#course").value;
+        const age=document.querySelector("#age").value;
+        const student={
+          name:name,
+          email:email,
+          course:course,
+          age:age
+        }
+        addStudent(student);
+      });
+    }
+
+    function showStudentAddPage(){
+      console.log(mainsection);
+      mainsection.textContent="";
+      mainsection.innerHTML=`<div id="add" class="section card">
+                      <h2>Add Student</h2>
+
+                      <div class="form-group">
+                          <label>Name</label>
+                          <input id="name" type="text" placeholder="Enter name">
+                      </div>
+
+                      <div class="form-group">
+                          <label>Course</label>
+                          <input id="course" type="text" placeholder="Enter course">
+                      </div>
+
+                      <div class="form-group">
+                          <label>Email</label>
+                          <input id="email" type="email" placeholder="Enter email">
+                      </div>
+
+                      <div class="form-group">
+                          <label>Age</label>
+                          <input id="age" type="number" placeholder="Enter age">
+                      </div>
+
+                      <button class="savebtn">Save Student</button>
+                    </div>`;
+
+    }
+
+    async function addStudent(student){
+    console.log(student);
+    try{
+      const response=await fetch("http://localhost:8082/register",{
+      method:"POST",
+      headers:{
+                "Content-Type": "application/json"
+              },
+      body:JSON.stringify(student)
+    })
+
+    if(response.ok){
+      const ans=await response.json();
+      console.log(ans);
+      mainsection.textContent="";
+      mainsection.innerHTML=`<h3>Student is added sucessfully</h3>`
+    }
+
+    }
+    catch(error){
+      console.error(error);
+    }
+    }
+
+    //show all the students
+    async function renderAllStudent() {
+      mainsection.innerHTML="";
+      try{
+        const response=await fetch("http://localhost:8082/all")
+        console.log(response);
+        const ans=await response.json();
+        console.log(ans);
+
+        let temp="";
+        ans.forEach(element => {
+          temp+=`<div class="student-card">
+                    <div class="field">
+                      <div class="label">ID</div>
+                      <div class="value highlight">${element.sid}</div>
+                    </div>
+
+                    <div class="field">
+                      <div class="label">Name</div>
+                      <div class="value">${element.name}</div>
+                    </div>
+
+                    <div class="field">
+                      <div class="label">Age</div>
+                      <div class="value">${element.age}</div>
+                    </div>
+
+                    <div class="field">
+                      <div class="label">Course</div>
+                      <div class="value">${element.course}</div>
+                    </div>
+
+                    <div class="field">
+                      <div class="label">Email</div>
+                      <div class="value highlight">${element.email}</div>
+                    </div>
+                    <!-- ACTION BUTTONS -->
+                    <div class="field">
+                      <button class="edit-btn" data-id="${element.sid}">Edit</button>
+                      <button class="delete-btn" data-id="${element.sid}">Delete</button>
+                    </div>
+                  </div>`
+        });
+
+        mainsection.innerHTML = temp;
+
+      }
+      catch(error){
+
+      }
+
+  }
+    mainsection.addEventListener("click",deleteStudent);
+
+    async function deleteStudent(dets) {
+      const btn=dets.target.closest(".delete-btn");
+      console.log(btn);
+      if (!btn) return;
+      const id=btn.dataset.id;
+      try{
+      const response= await fetch(`http://localhost:8082/delete/${id}`,{
+        method:"DELETE"
+      })
+
+      if(response.ok){
+        renderAllStudent();
+      }
+      }
+      catch(error){
+        console.log(error);
+      }
+
+
+    }
+
+</script>
+</body>
+</html>
